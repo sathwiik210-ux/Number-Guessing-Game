@@ -7,7 +7,12 @@ while True:
     guess = 0
     
     while guess != s and attempt < 5:
-        guess = int(input("Guess a number between 1 and 100: "))
+        try:
+            guess = int(input("Guess a number between 1 and 100: "))
+        except ValueError:
+            print("Please enter a valid Integer number.")
+            continue
+
         attempt += 1
         if guess < s:
             print("Too low!")
@@ -20,4 +25,5 @@ while True:
 
     again = input("Do you want to play again? (yes/no): ")
     if again.lower() != "yes":
+        print("Thank you for playing! Hope you had fun!")
         break
