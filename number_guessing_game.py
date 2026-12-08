@@ -1,8 +1,20 @@
 
 #computer guesses a random number between 1 and 100
 import random
-while True:
-    s = random.randint(1, 100)
+def new_secret():
+    return random.randint(1,100)
+def check_guess(guess, secret):
+    if guess < secret:
+        return "Too low!"
+    elif guess > secret:
+        return "Too high!"
+    else:
+        return "Correct!"
+if __name__ == "__main__":
+  
+
+  while True:
+    s = new_secret()
     attempt =0
     guess = 0
     
@@ -14,10 +26,8 @@ while True:
             continue
 
         attempt += 1
-        if guess < s:
-            print("Too low!")
-        elif guess > s:
-            print("Too high!")
+        result = check_guess(guess, s)
+        print(result)
     if guess == s:
         print("Congratulations! You guessed the number in", attempt, "attempts.")
     else:
